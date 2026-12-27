@@ -14,7 +14,7 @@ Controla Ableton Live hablando con tu IA: Claude, ChatGPT, OpenCode, Cursor, Gem
 
 ## Requisitos
 
-- Ableton Live 12. Probado con Live 12.4 Suite en Windows; en macOS está sin probar con Live.
+- Ableton Live 12. Probado con Live 12.4 Suite en Windows. Sin probar todavía con un Live real: macOS y los plugins VST externos.
 - [Node.js](https://nodejs.org) 18 o posterior.
 
 ## Instalación
