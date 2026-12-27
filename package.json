@@ -1,0 +1,16 @@
+{
+  "name": "asistente-live",
+  "version": "0.2.0",
+  "description": "Servidor MCP para controlar Ableton Live desde Claude, ChatGPT, OpenCode y otras IA",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "instalar": "node herramientas/instalar.mjs",
+    "live": "node herramientas/live.mjs",
+    "probar": "node herramientas/probar.mjs",
+    "empaquetar": "node herramientas/empaquetar.mjs",
+    "test": "node pruebas/ejecutar.mjs"
+  }
+}

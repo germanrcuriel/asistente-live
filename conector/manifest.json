@@ -1,0 +1,20 @@
+{
+  "manifest_version": "0.3",
+  "name": "asistente-live",
+  "display_name": "Asistente para Ableton Live",
+  "version": "0.2.0",
+  "description": "Controla Ableton Live desde el chat: pistas, mezcla, clips, notas, dispositivos y plugins.",
+  "author": { "name": "Asistente Live" },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.mjs"]
+    }
+  },
+  "compatibility": {
+    "platforms": ["win32", "darwin"],
+    "runtimes": { "node": ">=18.0.0" }
+  }
+}
