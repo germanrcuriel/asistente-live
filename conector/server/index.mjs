@@ -6,15 +6,20 @@ import { createInterface } from "node:readline";
 import { analyzeAudio, compareAudio } from "./audio.mjs";
 import { connect } from "./cliente.mjs";
 import { audioTools, instructions, tools as liveTools } from "./herramientas.mjs";
+import { checkMastering } from "./master.mjs";
 
 const LEGACY_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const MODERN_VERSIONS = ["2026-07-28"];
 const META = "io.modelcontextprotocol/";
-const serverInfo = { name: "asistente-live", version: "0.3.0" };
+const serverInfo = { name: "asistente-live", version: "0.4.0" };
 const capabilities = { tools: {} };
 const cacheable = { ttlMs: 3_600_000, cacheScope: "private" };
 const tools = [...liveTools, ...audioTools];
-const local = { analyze_audio: analyzeAudio, compare_audio: compareAudio };
+const local = {
+  analyze_audio: analyzeAudio,
+  compare_audio: compareAudio,
+  check_mastering_setup: async (args) => checkMastering(await getLive(), args),
+};
 const names = new Set(tools.map((tool) => tool.name));
 
 const rpcError = (code, message, data) => Object.assign(new Error(message), { code, data });

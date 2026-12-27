@@ -12,6 +12,7 @@ Controla Ableton Live hablando con tu IA: Claude, ChatGPT, OpenCode, Cursor, Gem
 - **Dispositivos y plugins:** buscar y cargar VST, dispositivos de Live, Max for Live y presets; mover sus parámetros con valores normales ("800 Hz", "-6 dB"), también dentro de racks.
 - **Set:** tempo, compás, reproducción, deshacer y rehacer.
 - **Análisis de audio:** medir sonoridad (LUFS), pico real, dinámica, tono y estéreo de un archivo, y compararlo con canciones de referencia. Lee WAV y AIFF; con [ffmpeg](https://ffmpeg.org) instalado, también MP3, FLAC y otros.
+- **Guía de máster:** `check_mastering_setup` revisa la cadena (Pro-Q 4, soothe2, Pro-MB, Pro-C 3, Saturn 2, Utility y Pro-L 2) y explica solo lo que falta por preparar.
 
 ## Requisitos
 

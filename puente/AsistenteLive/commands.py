@@ -10,7 +10,7 @@ from collections import deque
 
 from . import values
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 CATEGORIES = (
     "plugins",
     "instruments",
@@ -24,6 +24,14 @@ CATEGORIES = (
     "user_library",
 )
 DEVICE_CATEGORIES = CATEGORIES[:5]
+CONFIGURE_HINT = (
+    "Live no muestra los controles de este plugin. Explica al usuario estos pasos: "
+    "1) pulsar Configure en la barra de titulo del plugin en Live; "
+    "2) abrir la ventana del plugin y mover un poco cada control que quiera usar; "
+    "3) volver a pulsar Configure; "
+    "4) guardar el plugin o el rack con el icono del disquete, para no repetirlo en "
+    "otros proyectos."
+)
 SEARCH_SECONDS = 3.0
 LOAD_SECONDS = 10.0
 
@@ -576,11 +584,8 @@ class Commands:
             "total": len(numbered),
             "parameters": [self._describe_parameter(p, i) for i, p in page],
         }
-        if "PluginDevice" in target.class_name and len(target.parameters) <= 1:
-            result["hint"] = (
-                "Live no expone los parametros de este plugin. En Live, pulsa "
-                "Configure en el dispositivo y mueve los controles que quieras usar."
-            )
+        if self._needs_configure(target):
+            result["hint"] = CONFIGURE_HINT
         return result
 
     @command()
@@ -631,6 +636,10 @@ class Commands:
             index = int(text) - 1
         target.selected_preset_index = index
         return {"preset": names[index]}
+
+    @staticmethod
+    def _needs_configure(device):
+        return "PluginDevice" in device.class_name and len(device.parameters) <= 1
 
     def _plugin(self, track, device):
         target = self._device(track, device)[2]
@@ -718,11 +727,14 @@ class Commands:
         def check():
             devices = list(target.devices)
             if devices != before:
-                return {
+                result = {
                     "loaded": name,
                     "devices": [d.name for d in devices],
                     "other_matches": others,
                 }
+                if any(d not in before and self._needs_configure(d) for d in devices):
+                    result["hint"] = CONFIGURE_HINT
+                return result
             if time.monotonic() > deadline:
                 raise CommandError(
                     "Live no ha anadido '%s' a la pista (es compatible con ella?)" % name

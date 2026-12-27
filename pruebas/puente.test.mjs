@@ -42,6 +42,14 @@ test("carga un plugin, prefiere VST3 y mueve sus controles", async () => {
   assert.equal((await live.call("get_parameters", at)).parameters[0].display, "Off");
 });
 
+test("avisa si el plugin necesita Configure", async () => {
+  const closed = await live.call("load_device", { track: "return:1", query: "cerrado" });
+  assert.match(closed.hint, /Configure/);
+  assert.match((await live.call("get_parameters", { track: "return:1", device: 1 })).hint, /disquete/);
+  const open = await live.call("load_device", { track: "return:1", query: "serum" });
+  assert.equal(open.hint, undefined);
+});
+
 test("llega a los plugins dentro de racks", async () => {
   const [rack] = await live.call("list_devices", { track: "master" });
   assert.equal(rack.chains[0].devices[0].device, "1/1/1");

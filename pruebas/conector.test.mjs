@@ -65,6 +65,8 @@ test("llama a Live, también en paralelo", async () => {
   assert.match(JSON.parse(song.content[0].text).live_version, /^12\./);
   assert.ok(JSON.parse(tracks.content[0].text).length > 0);
   assert.equal(bad.isError, true);
+  const setup = await call("check_mastering_setup", {});
+  assert.equal(typeof JSON.parse(setup.content[0].text).rack_saved, "boolean");
   const audio = await call("analyze_audio", { path: "sin-ruta.wav" });
   assert.match(audio.content[0].text, /ruta completa/);
 });

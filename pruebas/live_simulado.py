@@ -65,6 +65,8 @@ class Device:
 
 
 def plugin(name):
+    if name == "Cerrado":  # como los que piden Configure
+        return Device(name, "PluginDevice")
     d = Device(name, "PluginDevice", [Param("Cutoff", 0.5, 0, 1, freq), Param("Cutoff Env", 0, 0, 1, lambda v: "%d %%" % round(v * 100))])
     d.presets, d.selected_preset_index = ["Init", "Bajo gordo"], 0
     return d
@@ -149,9 +151,10 @@ song.master_track.devices.append(rack)
 queued = []  # dispositivos que "aparecen" un instante despues, como en Live
 EMPTY = item("vacio", loadable=False)
 browser = NS(
-    plugins=item("Plugins", item("VST2", item("Serum")), item("VST3", item("Xfer", NS(name="Serum", uri="uri:Serum3", is_loadable=True, children=())))),
+    plugins=item("Plugins", item("VST2", item("Serum"), item("Cerrado")), item("VST3", item("Xfer", NS(name="Serum", uri="uri:Serum3", is_loadable=True, children=())))),
     instruments=item("Instruments", item("Operator", item("Operator Bass.adv"), loadable=True)),
     audio_effects=EMPTY, midi_effects=EMPTY, max_for_live=EMPTY,
+    user_library=item("User Library", item("Master Canal.adg")),
     load_item=lambda i: queued.append((time.monotonic() + 0.3, i)),
 )
 app = NS(browser=browser, get_major_version=lambda: 12, get_minor_version=lambda: 4, get_bugfix_version=lambda: 17)
