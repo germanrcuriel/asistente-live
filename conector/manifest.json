@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "asistente-live",
   "display_name": "Asistente para Ableton Live",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Controla Ableton Live desde el chat: pistas, mezcla, clips, notas, dispositivos y plugins.",
   "author": { "name": "Asistente Live" },
   "server": {

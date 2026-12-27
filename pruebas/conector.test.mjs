@@ -42,7 +42,11 @@ test("saludo MCP", async () => {
 });
 
 test("las herramientas coinciden con las órdenes del puente", async () => {
-  const { tools } = (await mcp.request("tools/list")).result;
+  const { audioTools } = await import("../conector/server/herramientas.mjs");
+  const local = audioTools.map((t) => t.name);
+  const all = (await mcp.request("tools/list")).result.tools;
+  assert.ok(local.every((name) => all.some((t) => t.name === name)));
+  const tools = all.filter((t) => !local.includes(t.name));
   const { connect } = await import("../conector/server/cliente.mjs");
   const live = await connect();
   const commands = (await live.call("help")).filter((c) => c.cmd !== "help");
@@ -61,6 +65,8 @@ test("llama a Live, también en paralelo", async () => {
   assert.match(JSON.parse(song.content[0].text).live_version, /^12\./);
   assert.ok(JSON.parse(tracks.content[0].text).length > 0);
   assert.equal(bad.isError, true);
+  const audio = await call("analyze_audio", { path: "sin-ruta.wav" });
+  assert.match(audio.content[0].text, /ruta completa/);
 });
 
 test("aguanta 40 órdenes a la vez", async () => {

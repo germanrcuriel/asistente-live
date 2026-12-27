@@ -14,7 +14,7 @@ await new Promise((resolve, reject) => {
   simulator.once("exit", () => reject(new Error("El simulador no ha arrancado; usa la variable PYTHON")));
 });
 
-const { status } = spawnSync(process.execPath, ["--test", here("puente.test.mjs"), here("conector.test.mjs")], {
+const { status } = spawnSync(process.execPath, ["--test", here("puente.test.mjs"), here("conector.test.mjs"), here("audio.test.mjs")], {
   stdio: "inherit",
   env: { ...process.env, ASISTENTE_LIVE_PORT: "17899" },
 });

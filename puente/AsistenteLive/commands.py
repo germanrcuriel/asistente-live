@@ -10,7 +10,7 @@ from collections import deque
 
 from . import values
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 CATEGORIES = (
     "plugins",
     "instruments",
@@ -463,6 +463,7 @@ class Commands:
                 "type": "midi" if s.clip.is_midi_clip else "audio",
                 "length": s.clip.length,
                 "playing": s.clip.is_playing,
+                "file": None if s.clip.is_midi_clip else s.clip.file_path,
             }
             for i, s in enumerate(getattr(self._track(track), "clip_slots", ()), 1)
             if s.has_clip

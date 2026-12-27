@@ -11,10 +11,11 @@ Controla Ableton Live hablando con tu IA: Claude, ChatGPT, OpenCode, Cursor, Gem
 - **Clips y MIDI:** crear clips en la vista Session, escribir y leer notas, lanzar clips y escenas.
 - **Dispositivos y plugins:** buscar y cargar VST, dispositivos de Live, Max for Live y presets; mover sus parámetros con valores normales ("800 Hz", "-6 dB"), también dentro de racks.
 - **Set:** tempo, compás, reproducción, deshacer y rehacer.
+- **Análisis de audio:** medir sonoridad (LUFS), pico real, dinámica, tono y estéreo de un archivo, y compararlo con canciones de referencia. Lee WAV y AIFF; con [ffmpeg](https://ffmpeg.org) instalado, también MP3, FLAC y otros.
 
 ## Requisitos
 
-- Ableton Live 12. Probado con Live 12.4 Suite en Windows. Sin probar todavía con un Live real: macOS y los plugins VST externos.
+- Ableton Live 12. Probado con Live 12.4 Suite en Windows, también con plugins VST3. En macOS está sin probar con un Live real.
 - [Node.js](https://nodejs.org) 18 o posterior.
 
 ## Instalación
@@ -69,7 +70,7 @@ Para comprobarlo, pregunta: *"¿Qué pistas tengo en Ableton?"*
 
 ## Límites
 
-- Trabaja con la vista Session, no con Arrangement. No escribe automatizaciones, no exporta audio y no escucha el resultado.
+- Trabaja con la vista Session, no con Arrangement. No escribe automatizaciones, no exporta audio. Mide archivos de audio, pero no lo que suena en Live.
 - Live puede no exponer los parámetros de los plugins que tienen muchos: pulsa **Configure** en el dispositivo y mueve los que quieras usar.
 - El navegador de presets propio de cada plugin no es accesible. Guarda tus favoritos como presets de Live.
 

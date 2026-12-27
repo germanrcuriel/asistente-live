@@ -3,15 +3,18 @@
 // (sin saludo: cada petición declara su versión en _meta).
 // stdout es solo para el protocolo; no escribas nada más en él.
 import { createInterface } from "node:readline";
+import { analyzeAudio, compareAudio } from "./audio.mjs";
 import { connect } from "./cliente.mjs";
-import { instructions, tools } from "./herramientas.mjs";
+import { audioTools, instructions, tools as liveTools } from "./herramientas.mjs";
 
 const LEGACY_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const MODERN_VERSIONS = ["2026-07-28"];
 const META = "io.modelcontextprotocol/";
-const serverInfo = { name: "asistente-live", version: "0.2.0" };
+const serverInfo = { name: "asistente-live", version: "0.3.0" };
 const capabilities = { tools: {} };
 const cacheable = { ttlMs: 3_600_000, cacheScope: "private" };
+const tools = [...liveTools, ...audioTools];
+const local = { analyze_audio: analyzeAudio, compare_audio: compareAudio };
 const names = new Set(tools.map((tool) => tool.name));
 
 const rpcError = (code, message, data) => Object.assign(new Error(message), { code, data });
@@ -30,8 +33,9 @@ async function getLive() {
 async function callTool({ name, arguments: args }) {
   if (!names.has(name)) throw rpcError(-32602, `Unknown tool: ${name}`);
   try {
-    const live = await getLive();
-    const result = await live.call(name, args ?? {});
+    const result = Object.hasOwn(local, name)
+      ? await local[name](args ?? {})
+      : await (await getLive()).call(name, args ?? {});
     const text = typeof result === "string" ? result : JSON.stringify(result);
     return { content: [{ type: "text", text }], isError: false };
   } catch (error) {
